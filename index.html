@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComplaintAI — Complaint Management System</title>
+  <meta name="description" content="AI-powered complaint management system with automatic categorization and priority scoring." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══ HERO OVERLAY ══════════════════════════════════════════════ -->
+<div id="hero-overlay">
+  <div id="hero-svg-layer"></div>
+  <div id="hero-content">
+    <div id="hero-badge">🤖 AI-Powered · Real-Time</div>
+    <h1 id="hero-title" aria-label="ComplaintAI"></h1>
+    <p id="hero-sub">
+      Intelligent complaint management — automatically categorized,
+      prioritized, and tracked from submission to resolution.
+    </p>
+    <div id="hero-cta-wrap">
+      <button id="hero-cta" onclick="dismissHero()">
+        <span>Open Dashboard</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ HEADER ════════════════════════════════════════════════════ -->
+<header>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    ComplaintAI
+  </div>
+  <nav class="nav">
+    <button class="nav-btn active" id="btn-dashboard" onclick="showPage('dashboard')">
+      Dashboard
+    </button>
+    <button class="nav-btn" id="btn-submit" onclick="showPage('submit')">
+      Submit Complaint
+    </button>
+  </nav>
+</header>
+
+<!-- ══ DASHBOARD ═════════════════════════════════════════════════ -->
+<div class="page active container" id="page-dashboard">
+
+  <!-- Summary metrics -->
+  <div class="metrics" id="metrics"></div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <span class="filter-label">Filter:</span>
+
+    <select class="filter-select" id="filter-cat" onchange="renderCards()">
+      <option value="">All Categories</option>
+      <option>Billing</option>
+      <option>Technical</option>
+      <option>Delivery</option>
+      <option>Service</option>
+      <option>Product</option>
+      <option>General</option>
+    </select>
+
+    <select class="filter-select" id="filter-pri" onchange="renderCards()">
+      <option value="">All Priorities</option>
+      <option>Critical</option>
+      <option>High</option>
+      <option>Medium</option>
+      <option>Low</option>
+    </select>
+
+    <select class="filter-select" id="filter-status" onchange="renderCards()">
+      <option value="">All Statuses</option>
+      <option value="New">New</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Resolved">Resolved</option>
+    </select>
+
+    <button class="sort-btn" onclick="toggleSort()">⬇ Priority Score</button>
+  </div>
+
+  <!-- Complaint cards -->
+  <div class="cards-grid" id="cards"></div>
+</div>
+
+<!-- ══ SUBMIT FORM ════════════════════════════════════════════════ -->
+<div class="page container" id="page-submit">
+  <div class="form-wrap">
+    <div class="form-card">
+      <div class="form-title">Submit a Complaint</div>
+      <div class="form-sub">Our AI will automatically categorize and prioritize your complaint.</div>
+
+      <div class="field">
+        <label for="f-name">Full Name</label>
+        <input type="text" id="f-name" placeholder="Jane Smith" />
+      </div>
+
+      <div class="field">
+        <label for="f-email">Email Address</label>
+        <input type="email" id="f-email" placeholder="jane@example.com" />
+      </div>
+
+      <div class="field">
+        <label for="f-desc">Complaint Description</label>
+        <textarea id="f-desc" placeholder="Describe your issue in detail..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitComplaint()">Submit &amp; Analyze →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCRIPTS (load order matters) ═════════════════════════════ -->
+<script src="data.js"></script>       <!-- SAMPLE_COMPLAINTS  -->
+<script src="ai-engine.js"></script>  <!-- classify()         -->
+<script src="app.js"></script>        <!-- app state + UI     -->
+<script src="hero.js"></script>       <!-- hero animation     -->
+
+</body>
+</html>

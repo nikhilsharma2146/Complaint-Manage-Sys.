@@ -1,0 +1,12 @@
+{
+  "name": "complaintai-cms",
+  "version": "1.0.0",
+  "description": "AI-powered Complaint Management System",
+  "scripts": {
+    "dev": "npx serve . --listen 3000 --no-clipboard",
+    "start": "npx serve . --listen 3000 --no-clipboard"
+  },
+  "keywords": ["complaint", "management", "ai"],
+  "author": "",
+  "license": "MIT"
+}
